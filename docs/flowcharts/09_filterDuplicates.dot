@@ -1,0 +1,38 @@
+digraph G {
+  graph [rankdir=TB, nodesep=0.22, ranksep=0.17, fontname="Liberation Sans", splines=true, pad=0.15];
+  node  [fontname="Liberation Sans", fontsize=11, margin="0.1,0.04"];
+  edge  [fontname="Liberation Sans", fontsize=10, arrowsize=0.7];
+  s [shape=box, style="rounded", label="Начало"];
+  d1 [shape=diamond, margin="0.02,0.02", label="Нет исходного или выходного\nмассива либо записей нет?"];
+  p0 [shape=box, label="Выходной массив пуст;\nначать с первой исходной записи"];
+  d2 [shape=diamond, margin="0.02,0.02", label="Остались исходные записи?"];
+  p1 [shape=box, label="Совпадение не найдено;\nначать с первой сохранённой записи"];
+  d3 [shape=diamond, margin="0.02,0.02", label="Остались сохранённые записи\nдля сравнения?"];
+  r1 [shape=none, margin=0, width=0, height=0, label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD WIDTH="7" SIDES="LTBR"></TD><TD SIDES="TB">Сравнить текущие записи<BR/>на совпадение</TD><TD WIDTH="7" SIDES="LTBR"></TD></TR></TABLE>>];
+  d4 [shape=diamond, margin="0.02,0.02", label="Дубликат?"];
+  p2 [shape=box, label="Отметить совпадение"];
+  p3 [shape=box, label="Перейти к следующей\nсохранённой записи"];
+  d5 [shape=diamond, margin="0.02,0.02", label="Совпадений нет?"];
+  p4 [shape=box, label="Сохранить текущую запись\nи увеличить число сохранённых"];
+  p5 [shape=box, label="Перейти к следующей\nисходной записи"];
+  t22 [shape=box, style="rounded", label="Конец: возврат 0"];
+  t23 [shape=box, style="rounded", label="Конец: выдать число сохранённых"];
+  s -> d1;
+  d1 -> t22 [label="да"];
+  d1 -> p0 [label="нет"];
+  p0 -> d2;
+  d2 -> t23 [label="нет"];
+  d2 -> p1 [label="да"];
+  p1 -> d3;
+  d3 -> r1 [label="да"];
+  d3 -> d5 [label="нет"];
+  r1 -> d4;
+  d4 -> p2 [label="да"];
+  d4 -> p3 [label="нет"];
+  p3 -> d3;
+  p2 -> d5;
+  d5 -> p4 [label="да"];
+  p4 -> p5;
+  d5 -> p5 [label="нет"];
+  p5 -> d2;
+}

@@ -1,0 +1,26 @@
+digraph G {
+  graph [rankdir=TB, nodesep=0.22, ranksep=0.17, fontname="Liberation Sans", splines=true, pad=0.15];
+  node  [fontname="Liberation Sans", fontsize=11, margin="0.1,0.04"];
+  edge  [fontname="Liberation Sans", fontsize=10, arrowsize=0.7];
+  s [shape=box, style="rounded", label="Начало"];
+  d1 [shape=diamond, margin="0.02,0.02", label="Буфер недоступен, пуст\nили ёмкость неположительна?"];
+  p0 [shape=box, label="Список причин пуст"];
+  r1 [shape=none, margin=0, width=0, height=0, label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD WIDTH="7" SIDES="LTBR"></TD><TD SIDES="TB">Найти размах времени событий</TD><TD WIDTH="7" SIDES="LTBR"></TD></TR></TABLE>>];
+  d2 [shape=diamond, margin="0.02,0.02", label="Размах не меньше\n30 минут?"];
+  p1 [shape=box, label="Добавить причину «время»"];
+  d3 [shape=diamond, margin="0.02,0.02", label="Буфер заполнен\nне менее чем на 80 %?"];
+  p2 [shape=box, label="Добавить причину «заполнение»"];
+  e [shape=box, style="rounded", label="Конец: выдать причины"];
+  t17 [shape=box, style="rounded", label="Конец: причин нет"];
+  s -> d1;
+  d1 -> t17 [label="да"];
+  d1 -> p0 [label="нет"];
+  p0 -> r1;
+  r1 -> d2;
+  d2 -> p1 [label="да"];
+  p1 -> d3;
+  d2 -> d3 [label="нет"];
+  d3 -> p2 [label="да"];
+  p2 -> e;
+  d3 -> e [label="нет"];
+}

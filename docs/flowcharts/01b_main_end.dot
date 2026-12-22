@@ -1,0 +1,27 @@
+digraph G {
+  graph [rankdir=TB, nodesep=0.22, ranksep=0.17, fontname="Liberation Sans", splines=true, pad=0.15];
+  node  [fontname="Liberation Sans", fontsize=11, margin="0.1,0.04"];
+  edge  [fontname="Liberation Sans", fontsize=10, arrowsize=0.7];
+  cc [shape=circle, width=0.38, fixedsize=true, label="1"];
+  d7 [shape=diamond, margin="0.02,0.02", label="В буфере есть события?"];
+  r6 [shape=none, margin=0, width=0, height=0, label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD WIDTH="7" SIDES="LTBR"></TD><TD SIDES="TB">Архивировать остаток буфера</TD><TD WIDTH="7" SIDES="LTBR"></TD></TR></TABLE>>];
+  d8 [shape=diamond, margin="0.02,0.02", label="Ошибка записи?"];
+  a7 [shape=box, label="Учесть период\nи вывести отчёт"];
+  io1 [shape=parallelogram, label="Печать итоговой статистики"];
+  a8 [shape=box, label="Закрыть входной файл (если открыт)\nи архивный файл"];
+  d9 [shape=diamond, margin="0.02,0.02", label="Ошибка закрытия\nархива?"];
+  t5 [shape=box, style="rounded", label="Конец (код 1)"];
+  e0 [shape=box, style="rounded", label="Конец (код 0)"];
+  t4 [shape=box, style="rounded", label="Конец (код 1)"];
+  cc -> d7;
+  d7 -> r6 [label="да"];
+  d7 -> io1 [label="нет"];
+  r6 -> d8;
+  d8 -> t4 [label="да"];
+  d8 -> a7 [label="нет"];
+  a7 -> io1;
+  io1 -> a8;
+  a8 -> d9;
+  d9 -> t5 [label="да"];
+  d9 -> e0 [label="нет"];
+}

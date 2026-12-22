@@ -1,0 +1,31 @@
+digraph G {
+  graph [rankdir=TB, nodesep=0.22, ranksep=0.17, fontname="Liberation Sans", splines=true, pad=0.15];
+  node  [fontname="Liberation Sans", fontsize=11, margin="0.1,0.04"];
+  edge  [fontname="Liberation Sans", fontsize=10, arrowsize=0.7];
+  s [shape=box, style="rounded", label="Начало"];
+  d1 [shape=diamond, margin="0.02,0.02", label="Буфер недоступен\nили пуст?"];
+  p1 [shape=none, margin=0, width=0, height=0, label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD WIDTH="7" SIDES="LTBR"></TD><TD SIDES="TB">Принять время первого события<BR/>за минимум и максимум; начать со второго</TD><TD WIDTH="7" SIDES="LTBR"></TD></TR></TABLE>>];
+  d2 [shape=diamond, margin="0.02,0.02", label="Есть следующее событие?"];
+  p2 [shape=none, margin=0, width=0, height=0, label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD WIDTH="7" SIDES="LTBR"></TD><TD SIDES="TB">Перевести время события в минуты</TD><TD WIDTH="7" SIDES="LTBR"></TD></TR></TABLE>>];
+  d3 [shape=diamond, margin="0.02,0.02", label="t < minT?"];
+  p3 [shape=box, label="minT = t"];
+  d4 [shape=diamond, margin="0.02,0.02", label="t > maxT?"];
+  p4 [shape=box, label="maxT = t"];
+  p5 [shape=box, label="Перейти к следующему событию"];
+  t15 [shape=box, style="rounded", label="Конец: возврат 0"];
+  t16 [shape=box, style="rounded", label="Конец: возврат maxT - minT"];
+  s -> d1;
+  d1 -> t15 [label="да"];
+  d1 -> p1 [label="нет"];
+  p1 -> d2;
+  d2 -> t16 [label="нет"];
+  d2 -> p2 [label="да"];
+  p2 -> d3;
+  d3 -> p3 [label="да"];
+  p3 -> d4;
+  d3 -> d4 [label="нет"];
+  d4 -> p4 [label="да"];
+  p4 -> p5;
+  d4 -> p5 [label="нет"];
+  p5 -> d2;
+}

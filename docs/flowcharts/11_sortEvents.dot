@@ -1,0 +1,13 @@
+digraph G {
+  graph [rankdir=TB, nodesep=0.22, ranksep=0.17, fontname="Liberation Sans", splines=true, pad=0.15];
+  node  [fontname="Liberation Sans", fontsize=11, margin="0.1,0.04"];
+  edge  [fontname="Liberation Sans", fontsize=10, arrowsize=0.7];
+  s [shape=box, style="rounded", label="Начало"];
+  d1 [shape=diamond, margin="0.02,0.02", label="Буфер недоступен\nили записей меньше двух?"];
+  r1 [shape=none, margin=0, width=0, height=0, label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD WIDTH="7" SIDES="LTBR"></TD><TD SIDES="TB">Упорядочить записи по возрастанию<BR/>с помощью сравнения событий</TD><TD WIDTH="7" SIDES="LTBR"></TD></TR></TABLE>>];
+  e [shape=box, style="rounded", label="Конец"];
+  s -> d1;
+  d1 -> e [label="да"];
+  d1 -> r1 [label="нет"];
+  r1 -> e;
+}

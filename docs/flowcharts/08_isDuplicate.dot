@@ -1,0 +1,12 @@
+digraph G {
+  graph [rankdir=TB, nodesep=0.22, ranksep=0.17, fontname="Liberation Sans", splines=true, pad=0.15];
+  node  [fontname="Liberation Sans", fontsize=11, margin="0.1,0.04"];
+  edge  [fontname="Liberation Sans", fontsize=10, arrowsize=0.7];
+  s [shape=box, style="rounded", label="Начало"];
+  d1 [shape=diamond, margin="0.02,0.02", label="У событий совпадают номер\nузла и число запросов?"];
+  t20 [shape=box, style="rounded", label="Конец: возврат 1"];
+  t21 [shape=box, style="rounded", label="Конец: возврат 0"];
+  s -> d1;
+  d1 -> t20 [label="да"];
+  d1 -> t21 [label="нет"];
+}

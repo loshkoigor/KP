@@ -1,0 +1,32 @@
+digraph G {
+  graph [rankdir=TB, nodesep=0.22, ranksep=0.17, fontname="Liberation Sans", splines=true, pad=0.15];
+  node  [fontname="Liberation Sans", fontsize=11, margin="0.1,0.04"];
+  edge  [fontname="Liberation Sans", fontsize=10, arrowsize=0.7];
+  s [shape=box, style="rounded", label="Начало"];
+  d1 [shape=diamond, margin="0.02,0.02", label="Нет строки или места\nдля результата?"];
+  p1 [shape=box, label="Выделить из строки пять целых чисел: часы,\nминуты, номер узла, запросы и отказы"];
+  d2 [shape=diamond, margin="0.02,0.02", label="Прочитано\n5 полей?"];
+  d3 [shape=diamond, margin="0.02,0.02", label="Лишние символы\nпосле полей?"];
+  d4 [shape=diamond, margin="0.02,0.02", label="h не в 0..23 или\nm не в 0..59?"];
+  d5 [shape=diamond, margin="0.02,0.02", label="node, requests или\nfailures < 0 или\nfailures > requests?"];
+  p2 [shape=box, label="Записать разобранные значения\nв структуру события"];
+  e1 [shape=box, style="rounded", label="Конец: возврат 1"];
+  t5 [shape=box, style="rounded", label="Конец: возврат 0"];
+  t6 [shape=box, style="rounded", label="Конец: возврат 0"];
+  t7 [shape=box, style="rounded", label="Конец: возврат 0"];
+  t8 [shape=box, style="rounded", label="Конец: возврат 0"];
+  t9 [shape=box, style="rounded", label="Конец: возврат 0"];
+  s -> d1;
+  d1 -> t5 [label="да"];
+  d1 -> p1 [label="нет"];
+  p1 -> d2;
+  d2 -> t6 [label="нет"];
+  d2 -> d3 [label="да"];
+  d3 -> t7 [label="да"];
+  d3 -> d4 [label="нет"];
+  d4 -> t8 [label="да"];
+  d4 -> d5 [label="нет"];
+  d5 -> t9 [label="да"];
+  d5 -> p2 [label="нет"];
+  p2 -> e1;
+}

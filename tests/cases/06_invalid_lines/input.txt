@@ -1,0 +1,12 @@
+10:00 01 20 2
+
+25:00 01 20 2
+10:61 01 20 2
+10:05 01 20
+abc
+10:06 01 20 2 extra
+10:07 01 -5 0
+10:08 01 5 9
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx10:09 04 99 0
+10:09 02 30 3
+10:10	03	40	4

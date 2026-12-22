@@ -1,0 +1,10 @@
+digraph G {
+  graph [rankdir=TB, nodesep=0.22, ranksep=0.17, fontname="Liberation Sans", splines=true, pad=0.15];
+  node  [fontname="Liberation Sans", fontsize=11, margin="0.1,0.04"];
+  edge  [fontname="Liberation Sans", fontsize=10, arrowsize=0.7];
+  s [shape=box, style="rounded", label="Начало"];
+  p1 [shape=box, label="Минуты от начала суток =\nчасы × 60 + минуты"];
+  e [shape=box, style="rounded", label="Конец: выдать число минут"];
+  s -> p1;
+  p1 -> e;
+}

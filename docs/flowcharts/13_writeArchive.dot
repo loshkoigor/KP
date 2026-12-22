@@ -1,0 +1,25 @@
+digraph G {
+  graph [rankdir=TB, nodesep=0.22, ranksep=0.17, fontname="Liberation Sans", splines=true, pad=0.15];
+  node  [fontname="Liberation Sans", fontsize=11, margin="0.1,0.04"];
+  edge  [fontname="Liberation Sans", fontsize=10, arrowsize=0.7];
+  s [shape=box, style="rounded", label="Начало"];
+  d1 [shape=diamond, margin="0.02,0.02", label="Нет файла или буфера\nлибо размер отрицательный?"];
+  p0 [shape=box, label="Начать с первой записи"];
+  d2 [shape=diamond, margin="0.02,0.02", label="Есть запись для вывода?"];
+  io [shape=parallelogram, label="Записать событие\nстрокой в архивный файл"];
+  d3 [shape=diamond, margin="0.02,0.02", label="Ошибка записи?"];
+  p1 [shape=box, label="Перейти к следующей записи"];
+  t30 [shape=box, style="rounded", label="Конец: возврат -1"];
+  t31 [shape=box, style="rounded", label="Конец: выдать число записей"];
+  t32 [shape=box, style="rounded", label="Конец: возврат -1"];
+  s -> d1;
+  d1 -> t30 [label="да"];
+  d1 -> p0 [label="нет"];
+  p0 -> d2;
+  d2 -> t31 [label="нет"];
+  d2 -> io [label="да"];
+  io -> d3;
+  d3 -> t32 [label="да"];
+  d3 -> p1 [label="нет"];
+  p1 -> d2;
+}
