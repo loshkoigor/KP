@@ -8,6 +8,7 @@
 #define MAX_EVENTS 10
 #endif
 #define ARCHIVE_INTERVAL_MIN 30
+#define HOURS_PER_DAY 24
 #define FILL_PERCENT 80
 #define LINE_SIZE 128
 #define DEFAULT_ARCHIVE "archive.txt"
@@ -266,6 +267,10 @@ int addEvent(Event *buf, int *count, int maxEvents, const Event *ev)
         return 0;
     }
     buf[*count] = *ev;
+    if (*count > 0 &&
+        toMinutes(&buf[0]) - toMinutes(ev) > HOURS_PER_DAY * 60 / 2) {
+        buf[*count].h += HOURS_PER_DAY;
+    }
     (*count)++;
     return 1;
 }
@@ -355,8 +360,9 @@ int writeArchive(FILE *out, const Event *buf, int n)
         return -1;
     }
     for (i = 0; i < n; i++) {
-        if (fprintf(out, "%02d:%02d %02d %d %d\n", buf[i].h, buf[i].m,
-                    buf[i].node, buf[i].requests, buf[i].failures) < 0) {
+        if (fprintf(out, "%02d:%02d %02d %d %d\n",
+                    buf[i].h % HOURS_PER_DAY, buf[i].m, buf[i].node,
+                    buf[i].requests, buf[i].failures) < 0) {
             return -1;
         }
     }
@@ -417,8 +423,9 @@ void printPeriodReport(int period, int reason, int before, int written,
     printf("Удалено дубликатов:    %d\n", before - written);
     printf("Записано в архив:      %d\n", written);
     if (written > 0 && maxEv != NULL) {
-        printf("Максимум requests:     %02d:%02d %02d %d %d\n", maxEv->h,
-               maxEv->m, maxEv->node, maxEv->requests, maxEv->failures);
+        printf("Максимум requests:     %02d:%02d %02d %d %d\n",
+               maxEv->h % HOURS_PER_DAY, maxEv->m, maxEv->node,
+               maxEv->requests, maxEv->failures);
     }
     printf("\n");
 }
