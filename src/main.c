@@ -70,6 +70,7 @@ int main(int argc, char *argv[])
     int status;
     int reason;
     int written;
+    int code = 0;
 
     if (strcmp(inName, "-") != 0) {
         in = fopen(inName, "r");
@@ -117,7 +118,8 @@ int main(int argc, char *argv[])
 
         if (!addEvent(buffer, &count, MAX_EVENTS, &ev)) {
             fprintf(stderr, "Ошибка: переполнение буфера\n");
-            return 1;
+            code = 1;
+            break;
         }
 
         reason = shouldArchive(buffer, count, MAX_EVENTS);
@@ -125,7 +127,8 @@ int main(int argc, char *argv[])
             written = archivePeriod(buffer, count, out, &st, &maxEv);
             if (written < 0) {
                 fprintf(stderr, "Ошибка записи архива\n");
-                return 1;
+                code = 1;
+                break;
             }
             st.periods++;
             printPeriodReport(st.periods, reason, count, written, &maxEv);
@@ -133,18 +136,20 @@ int main(int argc, char *argv[])
         }
     }
 
-    if (count > 0) {
+    if (code == 0 && count > 0) {
         written = archivePeriod(buffer, count, out, &st, &maxEv);
         if (written < 0) {
             fprintf(stderr, "Ошибка записи архива\n");
-            return 1;
+            code = 1;
+        } else {
+            st.periods++;
+            printPeriodReport(st.periods, 0, count, written, &maxEv);
         }
-        st.periods++;
-        printPeriodReport(st.periods, 0, count, written, &maxEv);
-        count = 0;
     }
 
-    printTotalReport(&st);
+    if (code == 0) {
+        printTotalReport(&st);
+    }
 
     if (in != stdin) {
         fclose(in);
@@ -153,7 +158,7 @@ int main(int argc, char *argv[])
         fprintf(stderr, "Ошибка закрытия архивного файла\n");
         return 1;
     }
-    return 0;
+    return code;
 }
 
 int parseEvent(const char *line, Event *ev)

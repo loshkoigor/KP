@@ -35,13 +35,17 @@ digraph G {
   d3 -> a5 [label="нет"];
   a5 -> r2;
   r2 -> d4;
-  d4 -> t2 [label="нет"];
+  d4 -> c_t2 [label="нет"];
   d4 -> r4 [label="да"];
   r4 -> d5;
   d5 -> r1 [label="нет"];
   d5 -> r5 [label="да"];
   r5 -> d6;
-  d6 -> t3 [label="да"];
+  d6 -> c_t3 [label="да"];
   d6 -> a6 [label="нет"];
   a6 -> r1;
+  c_t2 [shape=box, label="Закрыть файлы"];
+  c_t2 -> t2;
+  c_t3 [shape=box, label="Закрыть файлы"];
+  c_t3 -> t3;
 }
