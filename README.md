@@ -62,4 +62,4 @@ archive.exe examples\input.txt archive.txt
 
 Исходный код: [src/main.c](src/main.c). Блок-схемы и их исходники: [docs/flowcharts](docs/flowcharts).
 
-Команда `make test` запускает [12 тестов](tests/cases), сравнивая архив и стандартный вывод программы с эталонными файлами. [История изменений](https://github.com/loshkoigor/KP/commits/main/).
+Команда `make test` запускает [13 тестов](tests/cases), сравнивая архив и стандартный вывод программы с эталонными файлами. [История изменений](https://github.com/loshkoigor/KP/commits/main/).
