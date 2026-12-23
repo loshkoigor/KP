@@ -1,0 +1,9 @@
+digraph G {
+  graph [rankdir=TB, nodesep=0.22, ranksep=0.17, fontname="Liberation Sans", splines=true, pad=0.15];
+  node  [fontname="Liberation Sans", fontsize=11, margin="0.1,0.04"];
+  edge  [fontname="Liberation Sans", fontsize=10, arrowsize=0.7];
+  s [shape=box, style=rounded, label="Начало"];
+  e [shape=box, style=rounded, label="Конец"];
+  p [shape=parallelogram, label="Вывести итоги: получено, некорректно,\nдо фильтрации, дубликаты,\nзаписано, периоды"];
+  s -> p -> e;
+}

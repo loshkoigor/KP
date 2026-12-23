@@ -1,0 +1,37 @@
+digraph G {
+  graph [rankdir=TB, nodesep=0.22, ranksep=0.17, fontname="Liberation Sans", splines=true, pad=0.15];
+  node  [fontname="Liberation Sans", fontsize=11, margin="0.1,0.04"];
+  edge  [fontname="Liberation Sans", fontsize=10, arrowsize=0.7];
+  s [shape=box, style=rounded, label="Начало"];
+  e [shape=box, style=rounded, label="Конец"];
+  h [shape=parallelogram, label="Вывести номер периода"];
+  d0 [shape=diamond, margin="0.02,0.02", label="Причина равна 0?"];
+  p0 [shape=parallelogram, label="Вывести «конец данных»"];
+  d1 [shape=diamond, margin="0.02,0.02", label="Есть причина\n«время»?"];
+  p1 [shape=parallelogram, label="Вывести «прошло 30 мин»"];
+  d2 [shape=diamond, margin="0.02,0.02", label="Есть обе причины?"];
+  p2 [shape=parallelogram, label="Вывести « и »"];
+  d3 [shape=diamond, margin="0.02,0.02", label="Есть причина\n«заполнение»?"];
+  p3 [shape=parallelogram, label="Вывести «заполнение 80%»"];
+  c [shape=parallelogram, label="Вывести счётчики записей"];
+  d4 [shape=diamond, margin="0.02,0.02", label="Есть записанные\nсобытия и максимум?"];
+  m [shape=parallelogram, label="Вывести максимум requests"];
+  n [shape=parallelogram, label="Вывести пустую строку"];
+  s -> h -> d0;
+  d0 -> p0 [label="да"];
+  d0 -> d1 [label="нет"];
+  d1 -> p1 [label="да"];
+  d1 -> d2 [label="нет"];
+  p1 -> d2;
+  d2 -> p2 [label="да"];
+  d2 -> d3 [label="нет"];
+  p2 -> d3;
+  d3 -> p3 [label="да"];
+  d3 -> c [label="нет"];
+  p3 -> c;
+  p0 -> c;
+  c -> d4;
+  d4 -> m [label="да"];
+  d4 -> n [label="нет"];
+  m -> n -> e;
+}
