@@ -4,7 +4,7 @@ digraph G {
   edge  [fontname="Liberation Sans", fontsize=10, arrowsize=0.7];
   s [shape=box, style="rounded", label="Начало"];
   a1 [shape=box, label="Определить имена файлов,\nоткрыть файлы"];
-  d1 [shape=diamond, margin="0.02,0.02", label="Файлы\nоткрыты?"];
+  d1 [shape=diamond, margin="0.02,0.02", label="Имена различны\nи файлы открыты?"];
   a3 [shape=box, label="Обнулить размер буфера\nи статистику; вывести заголовок"];
   r1 [shape=none, margin=0, width=0, height=0, label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD WIDTH="7" SIDES="LTBR"></TD><TD SIDES="TB">Прочитать очередное событие</TD><TD WIDTH="7" SIDES="LTBR"></TD></TR></TABLE>>];
   d2 [shape=diamond, margin="0.02,0.02", label="Конец\nданных?"];

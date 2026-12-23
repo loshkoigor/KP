@@ -85,6 +85,13 @@ int main(int argc, char *argv[])
                         "или Ctrl+Z, Enter (Windows).\n");
     }
 
+    /* Открытие на запись стёрло бы входные данные. */
+    if (strcmp(inName, outName) == 0 && strcmp(inName, "-") != 0) {
+        fprintf(stderr, "Ошибка: входной файл и архив должны различаться\n");
+        fclose(in);
+        return 1;
+    }
+
     out = fopen(outName, "w");
     if (out == NULL) {
         fprintf(stderr, "Ошибка: не удалось создать архивный файл \"%s\"\n",
