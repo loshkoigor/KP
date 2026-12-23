@@ -9,6 +9,7 @@
 #endif
 #define ARCHIVE_INTERVAL_MIN 30
 #define HOURS_PER_DAY 24
+#define MINUTES_PER_HOUR 60
 #define FILL_PERCENT 80
 #define LINE_SIZE 128
 #define DEFAULT_ARCHIVE "archive.txt"
@@ -229,7 +230,7 @@ int readEvent(FILE *in, Event *ev, int *lineNo)
 
 int toMinutes(const Event *ev)
 {
-    return ev->h * 60 + ev->m;
+    return ev->h * MINUTES_PER_HOUR + ev->m;
 }
 
 int bufferSpanMinutes(const Event *buf, int count)
@@ -280,7 +281,7 @@ int addEvent(Event *buf, int *count, int maxEvents, const Event *ev)
     }
     buf[*count] = *ev;
     if (*count > 0 &&
-        toMinutes(&buf[0]) - toMinutes(ev) > HOURS_PER_DAY * 60 / 2) {
+        toMinutes(&buf[0]) - toMinutes(ev) > HOURS_PER_DAY * MINUTES_PER_HOUR / 2) {
         buf[*count].h += HOURS_PER_DAY;
     }
     (*count)++;
