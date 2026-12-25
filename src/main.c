@@ -1,5 +1,6 @@
 /* Архив событий инфраструктуры. Вариант 35: сервис аутентификации. */
 
+#include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -164,13 +165,13 @@ int main(int argc, char *argv[])
 
 int parseEvent(const char *line, Event *ev)
 {
-    int h, m, node, requests, failures;
+    long long h, m, node, requests, failures;
     int used = 0;
 
     if (line == NULL || ev == NULL) {
         return 0;
     }
-    if (sscanf(line, "%d:%d %d %d %d %n",
+    if (sscanf(line, "%18lld:%18lld%*[ \t]%18lld%*[ \t]%18lld%*[ \t]%18lld %n",
                &h, &m, &node, &requests, &failures, &used) != 5) {
         return 0;
     }
@@ -180,14 +181,15 @@ int parseEvent(const char *line, Event *ev)
     if (h < 0 || h > 23 || m < 0 || m > 59) {
         return 0;
     }
-    if (node < 0 || requests < 0 || failures < 0 || failures > requests) {
+    if (node < 0 || node > INT_MAX || requests < 0 || requests > INT_MAX ||
+        failures < 0 || failures > requests) {
         return 0;
     }
-    ev->h = h;
-    ev->m = m;
-    ev->node = node;
-    ev->requests = requests;
-    ev->failures = failures;
+    ev->h = (int)h;
+    ev->m = (int)m;
+    ev->node = (int)node;
+    ev->requests = (int)requests;
+    ev->failures = (int)failures;
     return 1;
 }
 
