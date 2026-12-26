@@ -1,9 +1,21 @@
 /* Архив событий инфраструктуры. Вариант 35: сервис аутентификации. */
 
+#ifndef _WIN32
+#define _POSIX_C_SOURCE 200809L
+#endif
+
+#include <errno.h>
 #include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+#ifdef _WIN32
+#include <io.h>
+#include <windows.h>
+#else
+#include <sys/stat.h>
+#endif
 
 #ifndef MAX_EVENTS
 #define MAX_EVENTS 10
@@ -21,6 +33,7 @@
 #define READ_OK 1
 #define READ_EOF 0
 #define READ_INVALID (-1)
+#define READ_ERROR (-2)
 
 typedef struct {
     int h;
@@ -39,6 +52,7 @@ typedef struct {
     int periods;
 } Stats;
 
+int sameFile(FILE *in, const char *outName);
 int parseEvent(const char *line, Event *ev);
 int readEvent(FILE *in, Event *ev, int *lineNo);
 int toMinutes(const Event *ev);
@@ -62,7 +76,7 @@ int main(int argc, char *argv[])
     const char *inName = (argc > 1) ? argv[1] : "-";
     const char *outName = (argc > 2) ? argv[2] : DEFAULT_ARCHIVE;
     FILE *in = stdin;
-    FILE *out;
+    FILE *out = NULL;
     Event buffer[MAX_EVENTS];
     Event ev;
     Event maxEv;
@@ -89,20 +103,24 @@ int main(int argc, char *argv[])
     }
 
     /* Открытие на запись стёрло бы входные данные. */
-    if (strcmp(inName, outName) == 0 && strcmp(inName, "-") != 0) {
-        fprintf(stderr, "Ошибка: входной файл и архив должны различаться\n");
-        fclose(in);
-        return 1;
+    status = sameFile(in, outName);
+    if (status != 0) {
+        if (status > 0) {
+            fprintf(stderr, "Ошибка: входной файл и архив должны различаться\n");
+        } else {
+            fprintf(stderr, "Ошибка: не удалось проверить путь к архиву \"%s\"\n",
+                    outName);
+        }
+        code = 1;
+        goto cleanup;
     }
 
     out = fopen(outName, "w");
     if (out == NULL) {
         fprintf(stderr, "Ошибка: не удалось создать архивный файл \"%s\"\n",
                 outName);
-        if (in != stdin) {
-            fclose(in);
-        }
-        return 1;
+        code = 1;
+        goto cleanup;
     }
 
     printf("Архив событий инфраструктуры. Вариант 35: сервис аутентификации\n");
@@ -110,6 +128,11 @@ int main(int argc, char *argv[])
            ARCHIVE_INTERVAL_MIN, FILL_PERCENT, MAX_EVENTS);
 
     while ((status = readEvent(in, &ev, &lineNo)) != READ_EOF) {
+        if (status == READ_ERROR) {
+            fprintf(stderr, "Ошибка чтения входных данных\n");
+            code = 1;
+            break;
+        }
         if (status == READ_INVALID) {
             st.invalid++;
             fprintf(stderr, "Строка %d: некорректное сообщение, пропущено\n",
@@ -149,18 +172,56 @@ int main(int argc, char *argv[])
         }
     }
 
+cleanup:
+    if (in != stdin && fclose(in) != 0) {
+        fprintf(stderr, "Ошибка закрытия входного файла\n");
+        code = 1;
+    }
+    if (out != NULL && fclose(out) != 0) {
+        fprintf(stderr, "Ошибка закрытия архивного файла\n");
+        code = 1;
+    }
     if (code == 0) {
         printTotalReport(&st);
     }
-
-    if (in != stdin) {
-        fclose(in);
-    }
-    if (fclose(out) != 0) {
-        fprintf(stderr, "Ошибка закрытия архивного файла\n");
-        return 1;
-    }
     return code;
+}
+
+int sameFile(FILE *in, const char *outName)
+{
+#ifdef _WIN32
+    BY_HANDLE_FILE_INFORMATION a, b;
+    HANDLE input = (HANDLE)_get_osfhandle(_fileno(in));
+    HANDLE output;
+    int ok;
+
+    if (GetFileType(input) != FILE_TYPE_DISK) {
+        return 0;
+    }
+    output = CreateFileA(outName, 0, FILE_SHARE_READ | FILE_SHARE_WRITE |
+                         FILE_SHARE_DELETE, NULL, OPEN_EXISTING, 0, NULL);
+    if (output == INVALID_HANDLE_VALUE) {
+        return GetLastError() == ERROR_FILE_NOT_FOUND ? 0 : -1;
+    }
+    ok = GetFileInformationByHandle(input, &a) &&
+         GetFileInformationByHandle(output, &b);
+    if (!CloseHandle(output) || !ok) {
+        return -1;
+    }
+    return a.dwVolumeSerialNumber == b.dwVolumeSerialNumber &&
+           a.nFileIndexHigh == b.nFileIndexHigh &&
+           a.nFileIndexLow == b.nFileIndexLow;
+#else
+    struct stat a, b;
+
+    if (stat(outName, &b) != 0) {
+        return errno == ENOENT ? 0 : -1;
+    }
+    if (fstat(fileno(in), &a) != 0) {
+        return -1;
+    }
+    return a.st_dev == b.st_dev && a.st_ino == b.st_ino;
+#endif
 }
 
 int parseEvent(const char *line, Event *ev)
@@ -202,7 +263,7 @@ int readEvent(FILE *in, Event *ev, int *lineNo)
     size_t i;
 
     if (in == NULL || ev == NULL || lineNo == NULL) {
-        return READ_EOF;
+        return READ_ERROR;
     }
     while (fgets(line, sizeof line, in) != NULL) {
         (*lineNo)++;
@@ -212,7 +273,7 @@ int readEvent(FILE *in, Event *ev, int *lineNo)
             while ((c = fgetc(in)) != EOF && c != '\n') {
                 ;
             }
-            return READ_INVALID;
+            return ferror(in) ? READ_ERROR : READ_INVALID;
         }
         onlySpaces = 1;
         for (i = 0; line[i] != '\0'; i++) {
@@ -227,7 +288,7 @@ int readEvent(FILE *in, Event *ev, int *lineNo)
         }
         return parseEvent(line, ev) ? READ_OK : READ_INVALID;
     }
-    return READ_EOF;
+    return ferror(in) ? READ_ERROR : READ_EOF;
 }
 
 int toMinutes(const Event *ev)
@@ -381,7 +442,7 @@ int writeArchive(FILE *out, const Event *buf, int n)
             return -1;
         }
     }
-    return n;
+    return fflush(out) == 0 ? n : -1;
 }
 
 /* Обработка выполняется в рабочей копии без изменения исходного буфера. */
