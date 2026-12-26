@@ -3,7 +3,7 @@ digraph G {
   node  [fontname="Liberation Sans", fontsize=11, margin="0.1,0.04"];
   edge  [fontname="Liberation Sans", fontsize=10, arrowsize=0.7];
   s [shape=box, style="rounded", label="Начало"];
-  p1 [shape=none, margin=0, width=0, height=0, label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD WIDTH="7" SIDES="LTBR"></TD><TD SIDES="TB">Перевести время обоих событий<BR/>в минуты от начала суток</TD><TD WIDTH="7" SIDES="LTBR"></TD></TR></TABLE>>];
+  p1 [shape=none, margin=0, width=0, height=0, label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD WIDTH="7" SIDES="LTBR"></TD><TD SIDES="TB">Перевести время обоих событий<BR/>в минуты от начала первых суток периода</TD><TD WIDTH="7" SIDES="LTBR"></TD></TR></TABLE>>];
   d1 [shape=diamond, margin="0.02,0.02", label="Время различается?"];
   d2 [shape=diamond, margin="0.02,0.02", label="Номера узлов различаются?"];
   d3 [shape=diamond, margin="0.02,0.02", label="Число запросов различается?"];
@@ -13,10 +13,10 @@ digraph G {
   t27 [shape=box, style="rounded", label="Конец: сравнить число отказов"];
   s -> p1;
   p1 -> d1;
-  d1 -> t24 [label="да"];
-  d1 -> d2 [label="нет"];
-  d2 -> t25 [label="да"];
-  d2 -> d3 [label="нет"];
-  d3 -> t26 [label="да"];
-  d3 -> t27 [label="нет"];
+  d1 -> t24 [label="  да"];
+  d1 -> d2 [label=" нет", weight=10];
+  d2 -> t25 [label="  да"];
+  d2 -> d3 [label=" нет", weight=10];
+  d3 -> t26 [label="  да"];
+  d3 -> t27 [label=" нет", weight=10];
 }
