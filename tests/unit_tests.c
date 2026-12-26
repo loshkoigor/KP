@@ -28,6 +28,8 @@ static void testParse(void)
     CHECK(parseEvent("10:60 1 5 1", &e) == 0);
     CHECK(parseEvent("10:00 1 5 6", &e) == 0);
     CHECK(parseEvent("10:00 -1 5 1", &e) == 0);
+    CHECK(parseEvent("10:00 1+5 1", &e) == 0);
+    CHECK(parseEvent("10:00 0000000000000000012 4", &e) == 0);
     CHECK(parseEvent("10:00 1 5", &e) == 0);
     CHECK(parseEvent("10:00 1 5 1 9", &e) == 0);
     CHECK(parseEvent(NULL, &e) == 0);
@@ -49,6 +51,8 @@ static void testTimeAndRules(void)
     }
     CHECK(shouldArchive(buf, 7, 10) == 0);
     CHECK(shouldArchive(buf, 8, 10) == ARCHIVE_BY_FILL);
+    buf[7].m = 30;
+    CHECK(shouldArchive(buf, 8, 10) == (ARCHIVE_BY_TIME | ARCHIVE_BY_FILL));
 }
 
 static void testAdd(void)
@@ -61,8 +65,10 @@ static void testAdd(void)
     CHECK(addEvent(buf, &count, 2, &late) == 1);
     CHECK(addEvent(buf, &count, 2, &early) == 1);
     CHECK(count == 2);
+    CHECK(early.h == 0 && buf[1].h == HOURS_PER_DAY);
     CHECK(bufferSpanMinutes(buf, count) == 20);
     CHECK(addEvent(buf, &count, 2, &early) == 0);
+    CHECK(count == 2 && buf[0].node == 1 && buf[1].node == 2);
 }
 
 static void testFilterSortMax(void)
@@ -94,6 +100,7 @@ static void testArchive(void)
         {10, 1, 1, 70, 2},
         {10, 7, 2, 50, 9}
     };
+    Event original[3];
     Event maxEv;
     Stats st = {0, 0, 0, 0, 0, 0};
     char line[LINE_SIZE];
@@ -103,12 +110,19 @@ static void testArchive(void)
     if (f == NULL) {
         return;
     }
+    memcpy(original, buf, sizeof buf);
+    CHECK(archivePeriod(buf, 0, f, &st, &maxEv) == 0);
+    CHECK(ftell(f) == 0);
     CHECK(archivePeriod(buf, 3, f, &st, &maxEv) == 2);
+    CHECK(memcmp(original, buf, sizeof buf) == 0);
     CHECK(st.beforeFilter == 3 && st.duplicates == 1 && st.written == 2);
     CHECK(maxEv.requests == 70);
     rewind(f);
-    CHECK(fgets(line, sizeof line, f) != NULL);
-    CHECK(strcmp(line, "10:01 01 70 2\n") == 0);
+    CHECK(fgets(line, sizeof line, f) != NULL &&
+          strcmp(line, "10:01 01 70 2\n") == 0);
+    CHECK(fgets(line, sizeof line, f) != NULL &&
+          strcmp(line, "10:05 02 50 1\n") == 0);
+    CHECK(fgets(line, sizeof line, f) == NULL && feof(f));
     fclose(f);
 }
 
