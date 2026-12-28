@@ -1,0 +1,6 @@
+*.c text eol=lf
+*.h text eol=lf
+*.md text eol=lf
+*.bat -text whitespace=cr-at-eol
+input.txt -text whitespace=cr-at-eol
+/tests/7/input.txt whitespace=cr-at-eol,-blank-at-eol

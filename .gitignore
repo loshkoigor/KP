@@ -1,4 +1,5 @@
-archive
-archive.exe
+/archive
+/archive.exe
 /archive.txt
+/tests/*/archive.txt
 *.o
