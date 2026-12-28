@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Исходные файлы" />
+    <Filter Include="Контрольные примеры" />
+    <Filter Include="Контрольные примеры\Пример 1" />
+    <Filter Include="Контрольные примеры\Пример 2" />
+    <Filter Include="Контрольные примеры\Пример 3" />
+    <Filter Include="Контрольные примеры\Пример 4" />
+    <Filter Include="Контрольные примеры\Пример 5" />
+    <Filter Include="Контрольные примеры\Пример 6" />
+    <Filter Include="Контрольные примеры\Пример 7" />
+    <Filter Include="Контрольные примеры\Пример 8" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\main.c"><Filter>Исходные файлы</Filter></ClCompile>
+    <ClCompile Include="src\event.c"><Filter>Исходные файлы</Filter></ClCompile>
+    <ClInclude Include="src\event.h"><Filter>Исходные файлы</Filter></ClInclude>
+    <None Include="README.md" />
+    <None Include="run_all.bat" />
+    <None Include="input.txt" />
+    <None Include="tests\1\input.txt"><Filter>Контрольные примеры\Пример 1</Filter></None>
+    <None Include="tests\1\expected.txt"><Filter>Контрольные примеры\Пример 1</Filter></None>
+    <None Include="tests\2\input.txt"><Filter>Контрольные примеры\Пример 2</Filter></None>
+    <None Include="tests\2\expected.txt"><Filter>Контрольные примеры\Пример 2</Filter></None>
+    <None Include="tests\3\input.txt"><Filter>Контрольные примеры\Пример 3</Filter></None>
+    <None Include="tests\3\expected.txt"><Filter>Контрольные примеры\Пример 3</Filter></None>
+    <None Include="tests\4\input.txt"><Filter>Контрольные примеры\Пример 4</Filter></None>
+    <None Include="tests\4\expected.txt"><Filter>Контрольные примеры\Пример 4</Filter></None>
+    <None Include="tests\5\input.txt"><Filter>Контрольные примеры\Пример 5</Filter></None>
+    <None Include="tests\5\expected.txt"><Filter>Контрольные примеры\Пример 5</Filter></None>
+    <None Include="tests\6\input.txt"><Filter>Контрольные примеры\Пример 6</Filter></None>
+    <None Include="tests\6\expected.txt"><Filter>Контрольные примеры\Пример 6</Filter></None>
+    <None Include="tests\7\input.txt"><Filter>Контрольные примеры\Пример 7</Filter></None>
+    <None Include="tests\7\expected.txt"><Filter>Контрольные примеры\Пример 7</Filter></None>
+    <None Include="tests\8\input.txt"><Filter>Контрольные примеры\Пример 8</Filter></None>
+    <None Include="tests\8\expected.txt"><Filter>Контрольные примеры\Пример 8</Filter></None>
+  </ItemGroup>
+</Project>

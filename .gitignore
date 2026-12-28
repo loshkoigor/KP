@@ -3,3 +3,9 @@
 /archive.txt
 /tests/*/archive.txt
 *.o
+/.vs/
+/build/
+/results/
+*.vcxproj.user
+*.suo
+*.user
